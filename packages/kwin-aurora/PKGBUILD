@@ -135,6 +135,7 @@ source=(
   0015-libinput-multi-finger-drag.patch
   0016-drm-legacy-yuv-color-properties-direct-scanout.patch
   0017-drm-enable-apple-dcp-yuv-underlay-planes.patch
+  0018-drm-harden-apple-dcp-underlay-planes.patch
 )
 sha256sums=('f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b'
             '82e522e47e8eb316a6a4c75c602c32226687678d21267889bf6066900022c8f2'
@@ -155,7 +156,8 @@ sha256sums=('f5aab060c861f0961b747585da631d7bd781052d5096335af2afbec535daad2b'
             '781f859f34c34cdfa544b8855db6e124b5ea00c326b985b30a038df5a53febeb'
             '126cfa2249007a1a6c8347b0f885d80706518af15fdb260898773f1dc3e830bb'
             'b064b680396e81493fe40eebcc4e3e86cc069a4151b657c96b59181e5b350c25'
-            '63f2c476656f9446e0240a8c05efad48e486996a6070b8f99972b6a69546ba92')
+            '63f2c476656f9446e0240a8c05efad48e486996a6070b8f99972b6a69546ba92'
+            'd24575467e186324df4f6a3096949dd6b30dc9394271352ebe5de28490fa2717')
 prepare() {
   cd $_pkgname-$_tag
   patch -Np1 -i ../610e4f3b0fa4c97838f28c981321e8ec2068aef2.patch
@@ -177,6 +179,7 @@ prepare() {
   patch -Np1 -F0 -i ../0015-libinput-multi-finger-drag.patch
   patch -Np1 -F0 -i ../0016-drm-legacy-yuv-color-properties-direct-scanout.patch
   patch -Np1 -F0 -i ../0017-drm-enable-apple-dcp-yuv-underlay-planes.patch
+  patch -Np1 -F0 -i ../0018-drm-harden-apple-dcp-underlay-planes.patch
 }
 
 build() {
